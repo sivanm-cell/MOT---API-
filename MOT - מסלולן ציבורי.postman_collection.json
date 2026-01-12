@@ -1,0 +1,589 @@
+{
+	"info": {
+		"_postman_id": "b717a39a-3261-4519-aad3-212ba5e66e9b",
+		"name": "MOT - מסלולן ציבורי",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45127180",
+		"_collection_link": "https://sivan-9171281.postman.co/workspace/sivan's-Workspace~4145d82b-557e-41b1-8d0a-ad6b2b2520d3/collection/45127180-b717a39a-3261-4519-aad3-212ba5e66e9b?action=share&source=collection_link&creator=45127180"
+	},
+	"item": [
+		{
+			"name": "מוצא יעד",
+			"item": [
+				{
+					"name": "מוצא-יעד - איתור מסלולים - 6 תוצאות",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const now = new Date();\r",
+									"now.setMinutes(now.getMinutes() + 5);\r",
+									"\r",
+									"pm.environment.set(\"departureTime\", now.toISOString());\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// בדיקה שסטטוס הקוד הוא 200\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// בדיקה שמוחזר מערך data עם בדיוק 6 אובייקטים\r",
+									"pm.test(\"Data array contains exactly 6 objects\", function () {\r",
+									"    const responseJson = pm.response.json();\r",
+									"    \r",
+									"    pm.expect(responseJson).to.have.property(\"data\");\r",
+									"    pm.expect(responseJson.data).to.be.an(\"array\");\r",
+									"    pm.expect(responseJson.data.length).to.eql(6);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "accept-language",
+								"value": "he-IL,he;q=0.9,en-US;q=0.8,en;q=0.7"
+							},
+							{
+								"key": "access-control-allow-headers",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-methods",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-origin",
+								"value": "*"
+							},
+							{
+								"key": "content-type",
+								"value": "application/json"
+							},
+							{
+								"key": "origin",
+								"value": "https://d2xbaczys20iq3.cloudfront.net"
+							},
+							{
+								"key": "priority",
+								"value": "u=1, i"
+							},
+							{
+								"key": "referer",
+								"value": "https://d2xbaczys20iq3.cloudfront.net/"
+							},
+							{
+								"key": "sec-ch-ua",
+								"value": "\"Google Chrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+							},
+							{
+								"key": "sec-ch-ua-mobile",
+								"value": "?0"
+							},
+							{
+								"key": "sec-ch-ua-platform",
+								"value": "\"Windows\""
+							},
+							{
+								"key": "sec-fetch-dest",
+								"value": "empty"
+							},
+							{
+								"key": "sec-fetch-mode",
+								"value": "cors"
+							},
+							{
+								"key": "sec-fetch-site",
+								"value": "cross-site"
+							},
+							{
+								"key": "user-agent",
+								"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"route\": {\r\n        \"origin\": {\r\n            \"title\": \"אילת, חיפה\",\r\n            \"id\": \"4000-1023-he-name\",\r\n            \"addressDetails\": {\r\n                \"label\": \"אילת, חיפה\",\r\n                \"countryName\": \"ישראל\",\r\n                \"county\": null,\r\n                \"city\": \"חיפה\",\r\n                \"district\": null,\r\n                \"street\": \"אילת\",\r\n                \"postalCode\": null,\r\n                \"houseNumber\": \"\"\r\n            },\r\n            \"coordinates\": {\r\n                \"lat\": 32.794530130624075,\r\n                \"lng\": 35.011371608916456\r\n            },\r\n            \"isStop\": false,\r\n            \"isPoi\": false\r\n        },\r\n        \"destination\": {\r\n            \"title\": \"חדרה מזרח, חדרה\",\r\n            \"id\": \"6500-6599-he-name\",\r\n            \"addressDetails\": {\r\n                \"label\": \"חדרה מזרח, חדרה\",\r\n                \"countryName\": \"ישראל\",\r\n                \"county\": null,\r\n                \"city\": \"חדרה\",\r\n                \"district\": null,\r\n                \"street\": \"חדרה מזרח\",\r\n                \"postalCode\": null,\r\n                \"houseNumber\": \"\"\r\n            },\r\n            \"coordinates\": {\r\n                \"lat\": 32.44772,\r\n                \"lng\": 34.94334\r\n            },\r\n            \"isStop\": false,\r\n            \"isPoi\": false\r\n        },\r\n        \"stop\": null,\r\n        \"options\": {\r\n            \"isAccessible\": false,\r\n            \"changes\": true,\r\n            \"transportations\": [\r\n                \"bus\",\r\n                \"privateBus\",\r\n                \"lightRail\",\r\n                \"regionalTrain\"\r\n            ],\r\n            \"sortBy\": 0,\r\n            \"maxTravelTime\": 420,\r\n            \"maxWalkTime\": 120,\r\n            \"transportationsForInitialUse\": [\r\n                \"bus\",\r\n                \"carmelit\",\r\n                \"lightRail\",\r\n                \"publicTaxi\",\r\n                \"rahbalit\",\r\n                \"train\"\r\n            ],\r\n            \"arrivalTime\": null,\r\n            \"departureTime\": \"{{departureTime}}\"\r\n        }\r\n    },\r\n    \"returnedRouteOptions\": {\r\n        \"language\": \"he\",\r\n        \"isFutureSearch\": false\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://d3f60r8e30ut1.cloudfront.net/dev/route-planner/api/he/RoutePlanning/GetRoutes",
+							"protocol": "https",
+							"host": [
+								"d3f60r8e30ut1",
+								"cloudfront",
+								"net"
+							],
+							"path": [
+								"dev",
+								"route-planner",
+								"api",
+								"he",
+								"RoutePlanning",
+								"GetRoutes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "מוצא-יעד - בחירת מסלול",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// בדיקה שסטטוס הקוד הוא 200\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"// Parse response\r",
+									"const jsonData = pm.response.json();\r",
+									"\r",
+									"// קבלת פרמטרים מה־query string\r",
+									"const stopCodesParam = pm.request.url.query.get(\"stopCodes\");\r",
+									"const stopCodes = stopCodesParam.split(\",\");\r",
+									"\r",
+									"// בדיקה כללית שהקריאה הצליחה\r",
+									"pm.test(\"Response success is true\", function () {\r",
+									"    pm.expect(jsonData.success).to.eql(true);\r",
+									"});\r",
+									"\r",
+									"// בדיקה שקיים data\r",
+									"pm.test(\"Data object exists\", function () {\r",
+									"    pm.expect(jsonData.data).to.be.an(\"object\");\r",
+									"});\r",
+									"\r",
+									"// בדיקה לכל stopCode שנשלח בקלט\r",
+									"stopCodes.forEach(stopCode => {\r",
+									"\r",
+									"    pm.test(`Stop code ${stopCode} exists in response`, function () {\r",
+									"        pm.expect(jsonData.data).to.have.property(stopCode);\r",
+									"    });\r",
+									"\r",
+									"    const stopData = jsonData.data[stopCode];\r",
+									"\r",
+									"    pm.test(`stopCode in response equals ${stopCode}`, function () {\r",
+									"        pm.expect(stopData.stopCode.toString()).to.eql(stopCode);\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`stopTimes exists for stopCode ${stopCode}`, function () {\r",
+									"        pm.expect(stopData.stopTimes).to.be.an(\"array\");\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`stopTimes items have required fields for stopCode ${stopCode}`, function () {\r",
+									"        stopData.stopTimes.forEach(item => {\r",
+									"            pm.expect(item).to.have.property(\"arrivalTime\");\r",
+									"            pm.expect(item).to.have.property(\"arrivalTimeString\");\r",
+									"            pm.expect(item).to.have.property(\"minutesToArrival\");\r",
+									"            pm.expect(item).to.have.property(\"isRealTime\");\r",
+									"            pm.expect(item).to.have.property(\"isLate\");\r",
+									"        });\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`isFutureSearch exists for stopCode ${stopCode}`, function () {\r",
+									"        pm.expect(stopData).to.have.property(\"isFutureSearch\");\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "accept-language",
+								"value": "he-IL,he;q=0.9"
+							},
+							{
+								"key": "access-control-allow-headers",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-methods",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-origin",
+								"value": "*"
+							},
+							{
+								"key": "origin",
+								"value": "https://d2xbaczys20iq3.cloudfront.net"
+							},
+							{
+								"key": "priority",
+								"value": "u=1, i"
+							},
+							{
+								"key": "referer",
+								"value": "https://d2xbaczys20iq3.cloudfront.net/"
+							},
+							{
+								"key": "sec-ch-ua",
+								"value": "\"Google Chrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+							},
+							{
+								"key": "sec-ch-ua-mobile",
+								"value": "?0"
+							},
+							{
+								"key": "sec-ch-ua-platform",
+								"value": "\"Windows\""
+							},
+							{
+								"key": "sec-fetch-dest",
+								"value": "empty"
+							},
+							{
+								"key": "sec-fetch-mode",
+								"value": "cors"
+							},
+							{
+								"key": "sec-fetch-site",
+								"value": "cross-site"
+							},
+							{
+								"key": "user-agent",
+								"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+							}
+						],
+						"url": {
+							"raw": "https://d3f60r8e30ut1.cloudfront.net/dev/mot-scheduler/api/he/Calendar/GetRouteCalendarAtStopsByStopCodes?stopCodes=20801&routeDesc=29082-1-0",
+							"protocol": "https",
+							"host": [
+								"d3f60r8e30ut1",
+								"cloudfront",
+								"net"
+							],
+							"path": [
+								"dev",
+								"mot-scheduler",
+								"api",
+								"he",
+								"Calendar",
+								"GetRouteCalendarAtStopsByStopCodes"
+							],
+							"query": [
+								{
+									"key": "stopCodes",
+									"value": "20801"
+								},
+								{
+									"key": "routeDesc",
+									"value": "29082-1-0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "מוצא-יעד -הוספת מסלול ליומן (שליחה למייל)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// בדיקה שסטטוס הקוד הוא 200\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "accept-language",
+								"value": "he-IL,he;q=0.9"
+							},
+							{
+								"key": "access-control-allow-headers",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-methods",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-origin",
+								"value": "*"
+							},
+							{
+								"key": "content-type",
+								"value": "application/json"
+							},
+							{
+								"key": "origin",
+								"value": "https://d2xbaczys20iq3.cloudfront.net"
+							},
+							{
+								"key": "priority",
+								"value": "u=1, i"
+							},
+							{
+								"key": "referer",
+								"value": "https://d2xbaczys20iq3.cloudfront.net/"
+							},
+							{
+								"key": "sec-ch-ua",
+								"value": "\"Google Chrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+							},
+							{
+								"key": "sec-ch-ua-mobile",
+								"value": "?0"
+							},
+							{
+								"key": "sec-ch-ua-platform",
+								"value": "\"Windows\""
+							},
+							{
+								"key": "sec-fetch-dest",
+								"value": "empty"
+							},
+							{
+								"key": "sec-fetch-mode",
+								"value": "cors"
+							},
+							{
+								"key": "sec-fetch-site",
+								"value": "cross-site"
+							},
+							{
+								"key": "user-agent",
+								"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"route\": {\r\n        \"routeId\": \"9cda3ec9-b824-4b76-bed6-f4154f23ab5e\",\r\n        \"sections\": [\r\n            {\r\n                \"type\": \"pedestrian\",\r\n                \"actions\": [\r\n                    {\r\n                        \"action\": \"depart\",\r\n                        \"duration\": 198,\r\n                        \"instruction\": \"התקדם צפון-מזרחה ב- תובל. התקדם 190 מ'.\",\r\n                        \"length\": 190,\r\n                        \"offset\": 0,\r\n                        \"direction\": null,\r\n                        \"severity\": null\r\n                    },\r\n                    {\r\n                        \"action\": \"turn\",\r\n                        \"duration\": 28,\r\n                        \"instruction\": \"פנה שמאלה. התקדם 28 מ'.\",\r\n                        \"length\": 28,\r\n                        \"offset\": 8,\r\n                        \"direction\": \"left\",\r\n                        \"severity\": \"quite\"\r\n                    },\r\n                    {\r\n                        \"action\": \"arrive\",\r\n                        \"duration\": 0,\r\n                        \"instruction\": \"הגעה ל- ביאליק. היעד שלך נמצא משאמל.\",\r\n                        \"length\": 0,\r\n                        \"offset\": 9,\r\n                        \"direction\": null,\r\n                        \"severity\": null\r\n                    }\r\n                ],\r\n                \"departure\": {\r\n                    \"time\": \"2026-01-12T22:53:00\",\r\n                    \"hourTimeString\": \"22:53:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": null,\r\n                        \"type\": \"place\",\r\n                        \"location\": {\r\n                            \"lat\": 32.086919,\r\n                            \"lng\": 34.803162\r\n                        },\r\n                        \"code\": null,\r\n                        \"description\": null,\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"arrival\": {\r\n                    \"time\": \"2026-01-12T22:57:00\",\r\n                    \"hourTimeString\": \"22:57:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": \"ביאליק/תובל\",\r\n                        \"type\": \"station\",\r\n                        \"location\": {\r\n                            \"lat\": 32.08834,\r\n                            \"lng\": 34.803723\r\n                        },\r\n                        \"code\": \"21197\",\r\n                        \"description\": \"רחוב: ביאליק 125 עיר: רמת גן רציף:  קומה:\",\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"polyline\": \"BG60tm9B-lnsiCqY2OsJoGkI0FsOsOgFkD8GkD8V4D0FnBU3S\",\r\n                \"transport\": {\r\n                    \"mode\": \"pedestrian\",\r\n                    \"name\": null,\r\n                    \"category\": null,\r\n                    \"color\": null,\r\n                    \"headsign\": null,\r\n                    \"shortName\": null,\r\n                    \"longName\": null,\r\n                    \"description\": null,\r\n                    \"wheelchairAccessible\": null\r\n                },\r\n                \"agency\": null,\r\n                \"specialData\": null,\r\n                \"travelSummary\": {\r\n                    \"duration\": 240,\r\n                    \"length\": 224,\r\n                    \"travelTime\": null,\r\n                    \"price\": []\r\n                },\r\n                \"intermediateStops\": [],\r\n                \"arialDistance\": null,\r\n                \"specialMessages\": null\r\n            },\r\n            {\r\n                \"type\": \"transit\",\r\n                \"actions\": [],\r\n                \"departure\": {\r\n                    \"time\": \"2026-01-12T22:57:00\",\r\n                    \"hourTimeString\": \"22:57:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": \"ביאליק/תובל\",\r\n                        \"type\": \"station\",\r\n                        \"location\": {\r\n                            \"lat\": 32.08834,\r\n                            \"lng\": 34.803723\r\n                        },\r\n                        \"code\": \"21197\",\r\n                        \"description\": \"רחוב: ביאליק 125 עיר: רמת גן רציף:  קומה:\",\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": [\r\n                        {\r\n                            \"tripIdToDate\": null,\r\n                            \"staticTripId\": null,\r\n                            \"staticArrivalTime\": null,\r\n                            \"arrivalTime\": \"2026-01-12T23:22:59\",\r\n                            \"arrivalTimeString\": \"23:22\",\r\n                            \"minutesToArrival\": 21.42684256,\r\n                            \"isRealTime\": false,\r\n                            \"routeLocation\": null,\r\n                            \"isLate\": false\r\n                        },\r\n                        {\r\n                            \"tripIdToDate\": null,\r\n                            \"staticTripId\": null,\r\n                            \"staticArrivalTime\": null,\r\n                            \"arrivalTime\": \"2026-01-12T23:52:59\",\r\n                            \"arrivalTimeString\": \"23:52\",\r\n                            \"minutesToArrival\": 51.42684256,\r\n                            \"isRealTime\": false,\r\n                            \"routeLocation\": null,\r\n                            \"isLate\": false\r\n                        }\r\n                    ]\r\n                },\r\n                \"arrival\": {\r\n                    \"time\": \"2026-01-12T23:05:00\",\r\n                    \"hourTimeString\": \"23:05:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": \"כצנלסון/ויצמן\",\r\n                        \"type\": \"station\",\r\n                        \"location\": {\r\n                            \"lat\": 32.075525,\r\n                            \"lng\": 34.80926\r\n                        },\r\n                        \"code\": \"26129\",\r\n                        \"description\": \"רחוב: כצנלסון 69 עיר: גבעתיים רציף:  קומה:\",\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"polyline\": \"BH0omhkTkow63UrYo0N_dszF7jEwkJrjD43Fv5LghR3nDskFj6Bw8CzoBg1Cn9Bo0InBsiGzjBksIvRosCrqM02d7-IwyRnQw6DzuN8mZnqD0yGn0No9a78E0-F7sConCnuG85DryI06CruFw5BztLwmDnpLssBnhK7Gn1jBjXzpDnL_3N40ErnBzF31B3hBntEjlEjkC3_B36Gv2F7jE3XzyB8B7L3_GjqEzgFjvT72WrgCz6C_qC73EjcvyCnQ37DrE_sGrJn-SgKz8G3I_7Gv1D31L\",\r\n                \"transport\": {\r\n                    \"mode\": \"bus\",\r\n                    \"name\": \"45\",\r\n                    \"category\": \"Bus\",\r\n                    \"color\": null,\r\n                    \"headsign\": \"רמת גן_איצטדיון וינטר\",\r\n                    \"shortName\": \"45\",\r\n                    \"longName\": \"ת. רכבת אוניברסיטה/איסוף-תל אביב יפו<->איצטדיון וינטר-רמת גן-10\",\r\n                    \"description\": \"14045-1-0\",\r\n                    \"wheelchairAccessible\": \"yes\"\r\n                },\r\n                \"agency\": {\r\n                    \"id\": \"5\",\r\n                    \"name\": \"דן\",\r\n                    \"website\": \"http://www.dan.co.il\"\r\n                },\r\n                \"specialData\": {\r\n                    \"isAccessible\": true,\r\n                    \"isNightRoute\": false,\r\n                    \"isFlexible\": false,\r\n                    \"isRouteMunicipal\": false,\r\n                    \"isCallNeeded\": false,\r\n                    \"isOrderInAdvanced\": false\r\n                },\r\n                \"travelSummary\": {\r\n                    \"duration\": 480,\r\n                    \"length\": 2449,\r\n                    \"travelTime\": null,\r\n                    \"price\": []\r\n                },\r\n                \"intermediateStops\": [\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T22:59:00.000Z\",\r\n                            \"hourTimeString\": \"22:59:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"ביאליק/דרך אבא הלל\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.087118,\r\n                                    \"lng\": 34.806582\r\n                                },\r\n                                \"code\": \"20748\",\r\n                                \"description\": \"רחוב: ביאליק 100 עיר: רמת גן רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    },\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T23:01:00.000Z\",\r\n                            \"hourTimeString\": \"23:01:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"ביאליק/נורדאו\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.084802,\r\n                                    \"lng\": 34.812421\r\n                                },\r\n                                \"code\": \"26278\",\r\n                                \"description\": \"רחוב: ביאליק 61 עיר: רמת גן רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    },\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T23:01:00.000Z\",\r\n                            \"hourTimeString\": \"23:01:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"עיריית ר''ג/ביאליק\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.082982,\r\n                                    \"lng\": 34.814527\r\n                                },\r\n                                \"code\": \"26276\",\r\n                                \"description\": \"רחוב: ביאליק 37 עיר: רמת גן רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    },\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T23:02:00.000Z\",\r\n                            \"hourTimeString\": \"23:02:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"ביאליק/השוטרת\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.081044,\r\n                                    \"lng\": 34.814843\r\n                                },\r\n                                \"code\": \"26274\",\r\n                                \"description\": \"רחוב: ביאליק 21 עיר: רמת גן רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    },\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T23:03:00.000Z\",\r\n                            \"hourTimeString\": \"23:03:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"סירקין/ביאליק\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.078002,\r\n                                    \"lng\": 34.814765\r\n                                },\r\n                                \"code\": \"26137\",\r\n                                \"description\": \"רחוב: סירקין 13 עיר: גבעתיים רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    },\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T23:04:00.000Z\",\r\n                            \"hourTimeString\": \"23:04:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"כיכר נח/כצנלסון\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.07702,\r\n                                    \"lng\": 34.81372\r\n                                },\r\n                                \"code\": \"26133\",\r\n                                \"description\": \"רחוב: כצנלסון 111 עיר: גבעתיים רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    }\r\n                ],\r\n                \"arialDistance\": 1.517376619481721,\r\n                \"specialMessages\": {\r\n                    \"routeMessages\": [],\r\n                    \"stopMessages\": []\r\n                }\r\n            },\r\n            {\r\n                \"type\": \"transit\",\r\n                \"actions\": [],\r\n                \"departure\": {\r\n                    \"time\": \"2026-01-12T23:08:00\",\r\n                    \"hourTimeString\": \"23:08:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": \"כצנלסון/ויצמן\",\r\n                        \"type\": \"station\",\r\n                        \"location\": {\r\n                            \"lat\": 32.075525,\r\n                            \"lng\": 34.80926\r\n                        },\r\n                        \"code\": \"26129\",\r\n                        \"description\": \"רחוב: כצנלסון 69 עיר: גבעתיים רציף:  קומה:\",\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"arrival\": {\r\n                    \"time\": \"2026-01-12T23:10:00\",\r\n                    \"hourTimeString\": \"23:10:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": \"כצנלסון/לכיש\",\r\n                        \"type\": \"station\",\r\n                        \"location\": {\r\n                            \"lat\": 32.075356,\r\n                            \"lng\": 34.803222\r\n                        },\r\n                        \"code\": \"21093\",\r\n                        \"description\": \"רחוב: כצנלסון 15 עיר: גבעתיים רציף:  קומה:\",\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"polyline\": \"BHsmq5jTo0893Ur0CrtIzK_gCrY7_UrdjgO_T7yJoQ72gBsxBzve\",\r\n                \"transport\": {\r\n                    \"mode\": \"bus\",\r\n                    \"name\": \"62\",\r\n                    \"category\": \"Bus\",\r\n                    \"color\": null,\r\n                    \"headsign\": \"תל אביב יפו_מסוף רדינג\",\r\n                    \"shortName\": \"62\",\r\n                    \"longName\": \"בי''ח שיב''א/שדרות אהרון קציר-רמת גן<->מסוף רדינג/הורדה-תל אביב יפו-20\",\r\n                    \"description\": \"33062-2-0\",\r\n                    \"wheelchairAccessible\": \"yes\"\r\n                },\r\n                \"agency\": {\r\n                    \"id\": \"5\",\r\n                    \"name\": \"דן\",\r\n                    \"website\": \"http://www.dan.co.il\"\r\n                },\r\n                \"specialData\": {\r\n                    \"isAccessible\": true,\r\n                    \"isNightRoute\": false,\r\n                    \"isFlexible\": false,\r\n                    \"isRouteMunicipal\": false,\r\n                    \"isCallNeeded\": false,\r\n                    \"isOrderInAdvanced\": false\r\n                },\r\n                \"travelSummary\": {\r\n                    \"duration\": 120,\r\n                    \"length\": 573,\r\n                    \"travelTime\": null,\r\n                    \"price\": []\r\n                },\r\n                \"intermediateStops\": [\r\n                    {\r\n                        \"departure\": {\r\n                            \"time\": \"2026-01-12T23:08:00.000Z\",\r\n                            \"hourTimeString\": \"23:08:00\",\r\n                            \"images\": [],\r\n                            \"place\": {\r\n                                \"name\": \"כצנלסון/קק''ל\",\r\n                                \"type\": \"station\",\r\n                                \"location\": {\r\n                                    \"lat\": 32.075287,\r\n                                    \"lng\": 34.806944\r\n                                },\r\n                                \"code\": \"21096\",\r\n                                \"description\": \"רחוב: כצנלסון 53 עיר: גבעתיים רציף:  קומה:\",\r\n                                \"isStationCanceled\": false,\r\n                                \"platformNumber\": \"\"\r\n                            },\r\n                            \"nextStopsTimes\": []\r\n                        }\r\n                    }\r\n                ],\r\n                \"arialDistance\": 0.5691891763026202,\r\n                \"specialMessages\": {\r\n                    \"routeMessages\": [],\r\n                    \"stopMessages\": []\r\n                }\r\n            },\r\n            {\r\n                \"type\": \"pedestrian\",\r\n                \"actions\": [\r\n                    {\r\n                        \"action\": \"depart\",\r\n                        \"duration\": 157,\r\n                        \"instruction\": \"התקדם מערבה ב- כצנלסון. התקדם 150 מ'.\",\r\n                        \"length\": 150,\r\n                        \"offset\": 0,\r\n                        \"direction\": null,\r\n                        \"severity\": null\r\n                    },\r\n                    {\r\n                        \"action\": \"turn\",\r\n                        \"duration\": 84,\r\n                        \"instruction\": \"פנה שמאלה אל עלית הנוער. התקדם 73 מ'.\",\r\n                        \"length\": 73,\r\n                        \"offset\": 3,\r\n                        \"direction\": \"left\",\r\n                        \"severity\": \"quite\"\r\n                    },\r\n                    {\r\n                        \"action\": \"turn\",\r\n                        \"duration\": 39,\r\n                        \"instruction\": \"פנה שמאלה אל התע\\\"ש. התקדם 39 מ'.\",\r\n                        \"length\": 39,\r\n                        \"offset\": 4,\r\n                        \"direction\": \"left\",\r\n                        \"severity\": \"quite\"\r\n                    },\r\n                    {\r\n                        \"action\": \"arrive\",\r\n                        \"duration\": 0,\r\n                        \"instruction\": \"הגעה ל- התע\\\"ש. היעד שלך נמצא משאמל.\",\r\n                        \"length\": 0,\r\n                        \"offset\": 5,\r\n                        \"direction\": null,\r\n                        \"severity\": null\r\n                    }\r\n                ],\r\n                \"departure\": {\r\n                    \"time\": \"2026-01-12T23:10:00\",\r\n                    \"hourTimeString\": \"23:10:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": \"כצנלסון/לכיש\",\r\n                        \"type\": \"station\",\r\n                        \"location\": {\r\n                            \"lat\": 32.075356,\r\n                            \"lng\": 34.803222\r\n                        },\r\n                        \"code\": \"21093\",\r\n                        \"description\": \"רחוב: כצנלסון 15 עיר: גבעתיים רציף:  קומה:\",\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"arrival\": {\r\n                    \"time\": \"2026-01-12T23:14:00\",\r\n                    \"hourTimeString\": \"23:14:00\",\r\n                    \"images\": [],\r\n                    \"place\": {\r\n                        \"name\": null,\r\n                        \"type\": \"place\",\r\n                        \"location\": {\r\n                            \"lat\": 32.074894,\r\n                            \"lng\": 34.801795\r\n                        },\r\n                        \"code\": null,\r\n                        \"description\": null,\r\n                        \"isStationCanceled\": false,\r\n                        \"platformNumber\": \"\"\r\n                    },\r\n                    \"nextStopsTimes\": []\r\n                },\r\n                \"polyline\": \"BG0_2l9BihnsiCY5TU7QwCv-B3mBnQVka\",\r\n                \"transport\": {\r\n                    \"mode\": \"pedestrian\",\r\n                    \"name\": null,\r\n                    \"category\": null,\r\n                    \"color\": null,\r\n                    \"headsign\": null,\r\n                    \"shortName\": null,\r\n                    \"longName\": null,\r\n                    \"description\": null,\r\n                    \"wheelchairAccessible\": null\r\n                },\r\n                \"agency\": null,\r\n                \"specialData\": null,\r\n                \"travelSummary\": {\r\n                    \"duration\": 240,\r\n                    \"length\": 263,\r\n                    \"travelTime\": null,\r\n                    \"price\": []\r\n                },\r\n                \"intermediateStops\": [],\r\n                \"arialDistance\": null,\r\n                \"specialMessages\": null\r\n            }\r\n        ],\r\n        \"travelSummary\": {\r\n            \"duration\": 1260,\r\n            \"length\": 3509,\r\n            \"travelTime\": {\r\n                \"start\": \"01/12/2026 22:53:00\",\r\n                \"end\": \"01/12/2026 23:14:00\",\r\n                \"startHour\": \"22:53:00\",\r\n                \"endHour\": \"23:14:00\"\r\n            },\r\n            \"price\": []\r\n        },\r\n        \"specialMessages\": {\r\n            \"routeMessages\": [],\r\n            \"stopMessages\": []\r\n        },\r\n        \"specialData\": {\r\n            \"isAccessible\": true,\r\n            \"isNightRoute\": false,\r\n            \"isFlexible\": false,\r\n            \"isRouteMunicipal\": null,\r\n            \"isCallNeeded\": false,\r\n            \"isOrderInAdvanced\": null\r\n        },\r\n        \"routeCrowdedness\": null,\r\n        \"isFutureSearch\": false,\r\n        \"isRouteCanceled\": false\r\n    },\r\n    \"email\": \"sivan.m@compie.co.il\",\r\n    \"originName\": \"תובל 40, רמת גן\",\r\n    \"destinationName\": \"התעש 1, גבעתיים\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://d3f60r8e30ut1.cloudfront.net/dev/route-planner/api/he/RoutePlanning/AddRouteToCalendar",
+							"protocol": "https",
+							"host": [
+								"d3f60r8e30ut1",
+								"cloudfront",
+								"net"
+							],
+							"path": [
+								"dev",
+								"route-planner",
+								"api",
+								"he",
+								"RoutePlanning",
+								"AddRouteToCalendar"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "לפי קו",
+			"item": [
+				{
+					"name": "לפי קו - GetRouteDailyCalendar",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// בדיקה שסטטוס הקוד הוא 200\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "accept-language",
+								"value": "he-IL,he;q=0.9"
+							},
+							{
+								"key": "access-control-allow-headers",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-methods",
+								"value": "*"
+							},
+							{
+								"key": "access-control-allow-origin",
+								"value": "*"
+							},
+							{
+								"key": "origin",
+								"value": "https://d2xbaczys20iq3.cloudfront.net"
+							},
+							{
+								"key": "priority",
+								"value": "u=1, i"
+							},
+							{
+								"key": "referer",
+								"value": "https://d2xbaczys20iq3.cloudfront.net/"
+							},
+							{
+								"key": "sec-ch-ua",
+								"value": "\"Google Chrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+							},
+							{
+								"key": "sec-ch-ua-mobile",
+								"value": "?0"
+							},
+							{
+								"key": "sec-ch-ua-platform",
+								"value": "\"Windows\""
+							},
+							{
+								"key": "sec-fetch-dest",
+								"value": "empty"
+							},
+							{
+								"key": "sec-fetch-mode",
+								"value": "cors"
+							},
+							{
+								"key": "sec-fetch-site",
+								"value": "cross-site"
+							},
+							{
+								"key": "user-agent",
+								"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+							}
+						],
+						"url": {
+							"raw": "https://d3f60r8e30ut1.cloudfront.net/dev/mot-scheduler/api/he/Calendar/GetRouteDailyCalendar?startStopId=48932&endStopId=10527&routeId=36947&day=2026-01-12T21:07:20.028Z",
+							"protocol": "https",
+							"host": [
+								"d3f60r8e30ut1",
+								"cloudfront",
+								"net"
+							],
+							"path": [
+								"dev",
+								"mot-scheduler",
+								"api",
+								"he",
+								"Calendar",
+								"GetRouteDailyCalendar"
+							],
+							"query": [
+								{
+									"key": "startStopId",
+									"value": "48932"
+								},
+								{
+									"key": "endStopId",
+									"value": "10527"
+								},
+								{
+									"key": "routeId",
+									"value": "36947"
+								},
+								{
+									"key": "day",
+									"value": "2026-01-12T21:07:20.028Z"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "departureTime",
+			"value": ""
+		}
+	]
+}
